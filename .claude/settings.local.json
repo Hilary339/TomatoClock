@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit -m '🍅 初始化番茄钟项目 *)"
+    ]
+  }
+}

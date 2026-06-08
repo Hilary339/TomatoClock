@@ -1,0 +1,111 @@
+/* ============================================================
+   🍅 番茄钟应用 - 全局样式
+   包含：Tailwind 指令、自定义动画、滚动条美化、全局过渡
+   ============================================================ */
+
+/* --- Tailwind CSS 基础层 --- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   @layer base - 全局基础样式
+   ============================================================ */
+@layer base {
+  /* 全局 box-sizing 和字体平滑 */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 深色模式下的滚动条颜色 */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* body 默认背景色跟随主题 */
+  body {
+    @apply bg-slate-50 text-slate-800;
+    @apply dark:bg-slate-900 dark:text-slate-200;
+    /* 平滑过渡：主题切换时的背景过渡 */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* 全局选中文字颜色 */
+  ::selection {
+    @apply bg-tomato-500/20 text-tomato-900 dark:text-tomato-100;
+  }
+}
+
+/* ============================================================
+   @layer components - 可复用的组件样式类
+   ============================================================ */
+@layer components {
+  /* 自定义滚动条（Chrome/Safari） */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600;
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+}
+
+/* ============================================================
+   @layer utilities - 自定义工具类
+   ============================================================ */
+@layer utilities {
+  /* 数字等宽显示（用于时间、统计数据） */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================
+   自定义关键帧动画
+   ============================================================ */
+
+/* 柔和脉冲动画（用于暂停状态提示） */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 弹窗进入动画 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tailwind 动画类：弹窗动画绑定 */
+.animate-in {
+  animation: fade-in 200ms ease-out, zoom-in-95 200ms ease-out;
+}
